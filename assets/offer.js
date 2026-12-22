@@ -15,7 +15,7 @@
     q(".offer-days").hidden = false;
   }
   // The kit photo names a part when the mouse is over it. On a phone a tap does the same.
-  const kit = document.querySelector(".kit-photo"), name = (n) => kit.querySelectorAll("[data-part]").forEach((p) => p.classList.toggle("is-on", p.dataset.part === n));
+  const kit = document.querySelector("section.kit"), name = (n) => kit.querySelectorAll("[data-part]").forEach((p) => p.classList.toggle("is-on", p.dataset.part === n));
   const part = (e) => e.target.closest("[data-part]")?.dataset.part;
   kit.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") name(part(e)); });
   kit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") name(); });
