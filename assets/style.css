@@ -584,22 +584,73 @@ h2{font-size:clamp(48px,4.6vw,68px)}
 .hero-van h1{text-wrap:balance}
 .go button.button{border:0;font-family:var(--body);cursor:pointer}
 .calm{margin:12px 0 0;font-size:16px;line-height:1.4;color:#fff}
-.made{display:grid;gap:20px;background:#fff;padding-block:0 var(--space)}
-.made img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--round)}
-.answers{background:#fff;padding-top:0}
+/* the poster: giant words, the tank in front of them */
+.under{gap:0;padding-bottom:44px}
+.under h2{order:1;position:relative;z-index:0;margin:-.12em 0 0;font-size:19.2vw;font-weight:800;line-height:.86;letter-spacing:-.065em;white-space:nowrap}
+.under h2 small{display:block;margin-bottom:10px;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.under .deep{position:relative;z-index:1;order:0;justify-self:center;margin:0 0 28px}
+.under .tank{width:min(78vw,340px);margin:-6px 0 0;display:block}
+.deep figcaption{position:absolute;right:-30px;top:7%;bottom:5%;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:18px;font-weight:700;white-space:nowrap}
+.deep figcaption::before,.deep figcaption::after{content:"";flex:1;width:11px;border-top:2px solid;background:linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.deep figcaption::after{border-top:0;border-bottom:2px solid}
+.under dl{order:2;margin-top:30px}
+.under dt{font-size:27px}
+/* prices on their own colour, edge to edge */
+#cenas{margin:var(--space) calc(var(--edge)*-1) 0;padding:var(--space) var(--edge);background:#e3ecf0}
+.plan{background:#fff}
+/* the yard full of tanks */
+.made{position:relative;display:block;min-height:min(120vw,640px);padding-block:40px;overflow:hidden;color:#fff;background:#2a6fb5}
+.made h2{position:relative;z-index:1;max-width:6.2em;font-size:13.4vw;font-weight:800;line-height:.92;letter-spacing:-.055em;text-shadow:0 1px 24px rgb(12 50 92/.45)}
+.made img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+.made::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(rgb(18 66 118/.72),rgb(18 66 118/0))}
+.answers{background:#fff}
 .answers dl{display:grid;margin:20px 0 0}
 .answers dl div{padding:18px 0;border-top:1px solid #c3cfd4}
 .answers dl div:last-child{padding-bottom:0}
-.answers dt{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.answers dt{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
 .answers dd{margin:6px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:var(--soft)}
-.next{list-style:none;counter-reset:n;display:grid;gap:12px;margin:20px 0 0;padding:0;font-size:18px;line-height:1.35}
+/* the last call, on the company blue */
+.enquire{background:var(--action)!important;color:#fff!important;padding-block:var(--space)}
+.enquire h2{font-size:42px;font-weight:800;line-height:.96;letter-spacing:-.05em}
+.enquire .enquiry{color:#fff;--quiet:#dcebf1;--error:#ffe08a}
+.enquire .enquiry a{color:#fff}
+.enquire .enquiry input{border-color:#fff;color:#14262e}
+.next{list-style:none;counter-reset:n;display:grid;gap:12px;margin:24px 0 0;padding:0;font-size:18px;line-height:1.35}
 .next li{counter-increment:n;display:flex;align-items:center;gap:12px;margin:0}
-.next li::before{content:counter(n);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--action);color:#fff;font-weight:700}
-@media(max-width:700px){.yard{height:min(58%,106vw);--fade:linear-gradient(#101d14,rgb(16 29 20/.9) 16%,rgb(16 29 20/0) 50%)}}
+.next li::before{content:counter(n);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--action);font-weight:700}
+/* pop-up: how long the price lasts */
+.offer-top .offer-days{display:inline-block;margin:14px 0 0;padding:7px 12px;border-radius:10px;background:#fff;color:#8f2b0e;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap}
+.offer-top .offer-days[hidden]{display:none}
+@media(max-width:700px){.yard{height:min(58%,106vw);--fade:linear-gradient(#101d14,rgb(16 29 20/.9) 16%,rgb(16 29 20/0) 50%)}.offer-top .offer-days{position:relative;z-index:1}}
 @media(max-width:700px) and (max-height:700px){.calm{margin-top:8px;font-size:15px}.yard{height:46%}}
-@media(max-width:359px){.go .button{padding-inline:12px;font-size:16px;white-space:nowrap}}
+@media(max-width:359px){.go .button{padding-inline:12px;font-size:16px;white-space:nowrap}.deep figcaption{right:-24px}.enquire h2{font-size:36px}}
 @media(min-width:560px) and (max-width:900px) and (max-height:560px){.calm{margin-top:6px;font-size:14px}.yard{height:100%}}
-@media(min-width:701px){.made{grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}.answers dl{grid-template-columns:1fr 1fr;column-gap:48px}.answers dl div:nth-last-child(2){padding-bottom:0}}
-@media(min-width:901px){.made h2{max-width:7em}.answers dl{margin-top:36px}.answers dl div{padding:26px 0}.answers dt{font-size:24px}.answers dd{font-size:18px}}
-@media(min-width:1900px){.made>h2,.answers>*{zoom:var(--u)}}
+@media(min-width:701px){
+.under{grid-template-columns:1fr;padding-bottom:64px}
+.under h2{position:absolute;inset:auto 0 auto;top:22%;display:flex;justify-content:space-between;max-width:none;padding-inline:var(--edge);font-size:11.2vw}
+.under h2 small{position:absolute;left:var(--edge);bottom:calc(100% + .1em);margin:0;font-size:clamp(28px,3.4vw,56px)}
+.under .deep{margin-bottom:40px}
+.under .tank{width:min(35vw,56vh + 160px);margin-top:-8px}
+.deep figcaption{right:auto;left:-48px;font-size:22px}
+.under dl{margin:0;grid-template-columns:repeat(3,1fr);gap:32px}
+.under dl div{display:block;padding:18px 0 0;border-top:2px solid rgb(255 255 255/.5)}
+.under dl div:first-child{border-top:2px solid rgb(255 255 255/.5)}
+.under dt{font-size:clamp(28px,3.4vw,54px)}
+.made{min-height:min(62vw,820px);padding-block:56px}
+.made h2{max-width:none;font-size:clamp(56px,7.4vw,120px)}
+.made h2 br{display:none}
+}
+@media(min-width:901px){
+.under h2{max-width:none}
+.hero-van h1{font-size:clamp(50px,min(6.3vw,12vh),104px)}
+.plan-row{margin-top:32px}
+.answers{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.answers dl{margin:0}
+.answers dl div{padding:26px 0}.answers dl div:first-child{padding-top:0;border-top:0}
+.answers dt{font-size:26px}.answers dd{font-size:18px}
+.enquire{padding-block:96px}
+.enquire h2{font-size:clamp(52px,5.4vw,80px)}
+}
+@media(min-width:1900px){.answers>*{zoom:var(--u)}}
+@media(min-width:1900px){.under>h2:not(.soil),.under>.deep{zoom:1}.under h2{padding-inline:5vw;font-size:10.6vw}.under h2 small{left:5vw;font-size:3vw}.deep figcaption{font-size:1.4vw}}
 
