@@ -55,8 +55,8 @@
   let book = false;
   if (plans.length) new IntersectionObserver(([e]) => { book = e.isIntersecting || e.boundingClientRect.top < 0; cta.textContent = book ? "Rezervēt" : look; }, { rootMargin: "0px 0px -35%" }).observe(document.querySelector(".plan-row"));
   cta.addEventListener("click", (e) => { if (!book) return; e.preventDefault(); plans.sort((a, b) => middle(a) - middle(b))[0].querySelector("[data-offer]").click(); });
-  // The preview on this computer shows it on every load. Real visitors get it once in three days.
-  const force = location.protocol === "file:" || location.port === "8752" || new URLSearchParams(location.search).has("piedavajums");
+  // The previews (this computer and the github.io link) show it on every load. Real visitors get it once in three days.
+  const force = location.protocol === "file:" || location.port === "8752" || location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).has("piedavajums");
   if (!force && Date.now() - seen.get() < 3 * 864e5) return;
   // Never interrupts somebody who is already writing or has the menu open.
   const busy = () => document.body.classList.contains("menu-open") || document.activeElement?.closest("form");
