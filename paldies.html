@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paldies | VIRTE Tehnoloģijas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/virte-v.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/virte-v.png">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=mxz1y543">
+
+</head>
+<body class="thank">
+<header class="site-header">
+<a class="logo" href="index.html"><img src="assets/img/virte-logo-balts-2a158.svg" alt="VIRTE Tehnoloģijas"></a>
+<nav class="site-nav" id="menu" aria-label="Izvēlne"></nav>
+
+<a class="header-phone" href="tel:+37129620679">+371 29 620 679</a>
+<a class="button" href="#cenas">Uzzināt cenu</a>
+
+</header>
+<main id="content"><section class="hero hero-van"><div class="yard"><img class="" src="assets/img/iekarta-pagalma-9c9a9.webp" alt="Uzstādīta VIRTE attīrīšanas iekārta pagalmā, zālē redzami tikai vāki" fetchpriority="high"></div><div class="words"><h1>Paldies!</h1>
+<p class="lead call">Tavs numurs ir saņemts. Mēs tev piezvanīsim.</p>
+<p class="lead chosen"></p>
+<div class="go"><a class="button" href="tel:+37129620679">Zvanīt tagad 29 620 679</a></div>
+<p class="test"></p><a class="back" href="index.html">Atpakaļ uz lapu</a></div></section></main>
+<script>(() => {
+  let d; try { d = JSON.parse(sessionStorage.getItem("paldies")); } catch {}
+  if (!d) return;
+  const put = (s, text) => { if (text) document.querySelector(s).textContent = text; };
+  put("h1", d.name && "Paldies, " + d.name + "!");
+  put(".call", d.phone && "Mēs piezvanīsim uz " + d.phone + " un visu izrunāsim.");
+  put(".chosen", d.kit);
+  put(".test", d.test);
+})();</script>
+
+</body>
+</html>

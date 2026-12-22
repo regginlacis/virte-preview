@@ -36,6 +36,13 @@
     const status = form.querySelector("[role=status]");
     new MutationObserver(() => {
       if (![form.dataset.preview, form.dataset.sent].includes(status.textContent) || form.classList.contains("is-done")) return;
+      // A sent form goes to its own page, so ads can count it there. The name and number stay in this tab, never in the address.
+      if (!document.documentElement.dataset.single) {
+        const v = (n) => form.elements[n]?.value?.trim() || "", kit = kits.find((k) => v("komplekts").includes(k.model));
+        try { sessionStorage.setItem("paldies", JSON.stringify({ name: v("name"), phone: v("phone"), kit: left > 0 && kit ? kit.name + ", " + kit.price : "", test: status.textContent === form.dataset.preview ? status.textContent : "" })); } catch {}
+        seen.set(); box.close(); form.reset(); status.textContent = "";
+        return location.assign("paldies.html");
+      }
       const thanks = document.createElement("div"), h = document.createElement("h2"), p = document.createElement("p"), name = form.elements.name?.value?.trim();
       thanks.className = "thanks"; thanks.tabIndex = -1;
       h.textContent = name ? "Paldies, " + name + "!" : "Paldies!"; p.textContent = "Mēs piezvanīsim uz " + form.elements.phone.value + ".";
