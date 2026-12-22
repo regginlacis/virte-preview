@@ -54,13 +54,13 @@
   const watch = new IntersectionObserver((list) => { list.forEach((x) => shown[x.isIntersecting ? "add" : "delete"](x.target)); bar.classList.toggle("is-away", shown.size > 0); soon(); }, { rootMargin: "0px 0px -80px" });
   [".go", ".enquire .enquiry", ".site-footer"].map((s) => document.querySelector(s)).forEach((f) => watch.observe(f));
   // Once the prices are on the screen the bar books the kit in view instead of pointing to the prices.
-  const cta = bar.querySelector("a:last-child"), look = cta.textContent, plans = [...document.querySelectorAll(".plan")];
+  const cta = bar.querySelector("a:last-child"), plans = [...document.querySelectorAll(".plan")];
   const middle = (p) => { const r = p.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); };
   let book = false;
-  if (plans.length) new IntersectionObserver(([e]) => { book = e.isIntersecting || e.boundingClientRect.top < 0; cta.textContent = book ? "Rezervēt" : look; }, { rootMargin: "0px 0px -35%" }).observe(document.querySelector(".plan-row"));
-  cta.addEventListener("click", (e) => { if (!book) return; e.preventDefault(); plans.sort((a, b) => middle(a) - middle(b))[0].querySelector("[data-offer]").click(); });
+  if (plans.length) new IntersectionObserver(([e]) => { book = e.isIntersecting || e.boundingClientRect.top < 0; }, { rootMargin: "0px 0px -35%" }).observe(document.querySelector(".plan-row"));
+  cta.addEventListener("click", (e) => { e.preventDefault(); if (!book) return document.querySelector(".go [data-offer]").click(); plans.sort((a, b) => middle(a) - middle(b))[0].querySelector("[data-offer]").click(); });
   // The previews (this computer and the github.io link) show it on every load. Real visitors get it once in three days.
-  const force = location.protocol === "file:" || location.port === "8752" || location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).has("piedavajums");
+  const force = location.protocol === "file:" || ["8752", "8753"].includes(location.port) || location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).has("piedavajums");
   if (!force && Date.now() - seen.get() < 3 * 864e5) return;
   // Never interrupts somebody who is already writing or has the menu open.
   const busy = () => document.body.classList.contains("menu-open") || document.activeElement?.closest("form");
