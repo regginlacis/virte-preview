@@ -1,5 +1,5 @@
 (() => {
-  const offer = {"seconds":3,"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"]]},{"model":"BioVRT-5N","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
+  const offer = {"seconds":3,"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
   const box = document.querySelector(".offer"), q = (s) => box.querySelector(s);
   const left = Math.ceil((new Date(offer.ends) - Date.now()) / 864e5);
   if (left <= 0) {
@@ -49,6 +49,12 @@
   const bar = document.querySelector(".phone-bar"), shown = new Set();
   const watch = new IntersectionObserver((list) => { list.forEach((x) => shown[x.isIntersecting ? "add" : "delete"](x.target)); bar.classList.toggle("is-away", shown.size > 0); soon(); }, { rootMargin: "0px 0px -80px" });
   [".go", ".enquire .enquiry", ".site-footer"].map((s) => document.querySelector(s)).forEach((f) => watch.observe(f));
+  // Once the prices are on the screen the bar books the kit in view instead of pointing to the prices.
+  const cta = bar.querySelector("a:last-child"), look = cta.textContent, plans = [...document.querySelectorAll(".plan")];
+  const middle = (p) => { const r = p.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); };
+  let book = false;
+  if (plans.length) new IntersectionObserver(([e]) => { book = e.isIntersecting || e.boundingClientRect.top < 0; cta.textContent = book ? "Rezervēt" : look; }, { rootMargin: "0px 0px -35%" }).observe(document.querySelector(".plan-row"));
+  cta.addEventListener("click", (e) => { if (!book) return; e.preventDefault(); plans.sort((a, b) => middle(a) - middle(b))[0].querySelector("[data-offer]").click(); });
   // The preview on this computer shows it on every load. Real visitors get it once in three days.
   const force = location.protocol === "file:" || location.port === "8752" || new URLSearchParams(location.search).has("piedavajums");
   if (!force && Date.now() - seen.get() < 3 * 864e5) return;
