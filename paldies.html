@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#06506f">
 <link rel="icon" href="assets/virte-v.png" type="image/png" sizes="512x512"><link rel="icon" href="assets/virte-v.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="assets/virte-v.png">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=mxz43ikf">
+<link rel="stylesheet" href="assets/style.css?v=mxz4gz2j">
 </head>
 <body class="thank">
 <canvas class="water" aria-hidden="true"></canvas>
@@ -17,7 +17,7 @@
 <svg class="mark" viewBox="0 0 28 32.8" aria-hidden="true"><path fill="#fff" d="M24.531,0L3.343,0.026l10.581,27.562L24.531,0z M26.56,0.848c-1.032,2.155-2.055,5.315-2.977,7.689 c-1.011,2.619-1.829,5.027-2.868,7.62c-1.025,2.562-2.035,5.22-2.918,7.743c-0.446,1.273-0.932,2.517-1.445,3.804 c-0.561,1.396-0.62,2.779-2.464,2.779c-1.735,0-1.893-1.765-2.389-3.027c-0.475-1.198-0.986-2.496-1.434-3.812 c-0.852-2.505-1.887-5.148-2.885-7.607c-1.014-2.506-2-5.141-2.901-7.589c-0.774-2.107-2.46-5.728-2.894-7.601 C0.662,1.23,0.029,2.235,0.029,3.219v0.846c0,0.935,5.115,13.143,5.851,15.304c0.83,2.444,1.906,5.176,2.884,7.612 c0.894,2.218,1.689,5.871,4.615,5.871h1.182c2.91,0,3.79-3.733,4.665-5.992c1.019-2.627,1.984-5.213,2.92-7.744 c0.645-1.755,5.766-14.854,5.766-15.39C27.911,2.358,27.371,1.392,26.56,0.848z"/></svg>
 <h1>Paldies!</h1>
 <p class="prize" hidden><b></b><span>2026.&nbsp;gada cena ir tava, ja&nbsp;līgumu noslēdzam līdz 31.&nbsp;janvārim.</span></p>
-<p class="call">Pieteikums ir saņemts. Piezvanīsim.</p>
+<p class="heard">Pieteikums ir saņemts. Piezvanīsim.</p>
 <p class="own">Numurs nepareizs? <a href="tel:+37129620679">Zvani 29&nbsp;620&nbsp;679</a></p>
 <p class="test"></p>
 </div></main>
@@ -33,9 +33,9 @@
   const intime = Date.now() <= new Date("2027-01-31T23:59:59+02:00");
   one("h1").textContent = (intime ? "Tu paspēji" : "Paldies") + (name ? ", " + name : "") + "!";
   if (intime) { one(".prize b").textContent = d.kit ? d.kit.name + " par " + d.kit.price.replace(" ", "\u00a0") : "Komplekts par 2026.\u00a0gada cenu"; if (!d.kit) one(".prize span").innerHTML = "Tā ir tava, ja&nbsp;līgumu noslēdzam līdz 31.&nbsp;janvārim."; one(".prize").hidden = false; }
-  if (d.phone) one(".call").textContent = "Pieteikums ir saņemts. Piezvanīsim*.".replace("*", " uz " + d.phone.replaceAll(" ", "\u00a0"));
+  if (d.phone) one(".heard").textContent = "Pieteikums ir saņemts. Piezvanīsim*.".replace("*", " uz " + d.phone.replaceAll(" ", "\u00a0"));
   if (d.test) one(".test").textContent = "Šis ir priekšskatījums, tāpēc numurs nekur netika nosūtīts.";
 })();</script>
-<script src="assets/udens.js?v=mxz43ini"></script>
+<script src="assets/udens.js?v=mxz4gz5o"></script>
 </body>
 </html>

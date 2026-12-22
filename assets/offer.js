@@ -51,13 +51,17 @@
       if (status.textContent === form.dataset.sent) status.hidden = true;
     }).observe(status, { childList: true });
   });
-  // After closing, a small button stays so the visitor can open the offer again. It steps aside
-  // where it would cover a form, the kit prices or the footer, and is gone once a number has been left.
-  const tab = document.querySelector(".offer-tab"), clear = [".go", ".pits", ".site-footer"].map((s) => document.querySelector(s)).filter(Boolean);
+  // Once the price buttons have gone past, one way to reserve always stays on the screen: a bar at the bottom
+  // of a phone, a button in the corner of wider screens (after the offer has been closed). It rests on the footer.
+  const tab = document.querySelector(".offer-tab"), bar = document.querySelector(".phone-bar"), foot = document.querySelector(".site-footer"), sign = document.querySelector(".factory figcaption");
+  const prices = document.querySelector(".pit .button") || document.querySelector(".pits");
   let left_number = false, waiting = false;
   if (left <= 0) tab.textContent = "Bezmaksas konsultācija";
-  const settle = () => { waiting = false; if (tab.hidden) return; const a = tab.getBoundingClientRect();
-    tab.classList.toggle("is-away", clear.some((f) => { const b = f.getBoundingClientRect(); return b.top < a.bottom + 4 && b.bottom > a.top - 4 && b.left < a.right && b.right > a.left; })); };
+  const settle = () => { waiting = false; const away = prices.getBoundingClientRect().bottom > 0;
+    bar.classList.toggle("is-away", away);
+    tab.style.marginBottom = Math.max(0, innerHeight - foot.getBoundingClientRect().top) / (parseFloat(getComputedStyle(tab).zoom) || 1) + "px";
+    const a = tab.getBoundingClientRect(), b = sign.getBoundingClientRect(), over = b.right > a.left && b.left < a.right && b.top < a.bottom + 6 && b.bottom > a.top - 6;
+    tab.classList.toggle("is-away", away || over); };
   const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(settle); } };
   const keep = () => { if (left_number) return; tab.hidden = false; settle(); };
   tab.addEventListener("click", () => { pick(); box.showModal(); });
@@ -66,11 +70,8 @@
   box.addEventListener("close", () => { seen.set(); keep(); });
   if (Date.now() - seen.get() < 3 * 864e5) keep();
   box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("[data-close]")) box.close(); });
-  // The bottom bar rests while a form is already on the screen.
-  const bar = document.querySelector(".phone-bar"), shown = new Set();
-  const watch = new IntersectionObserver((list) => { list.forEach((x) => shown[x.isIntersecting ? "add" : "delete"](x.target)); bar.classList.toggle("is-away", shown.size > 0); soon(); }, { rootMargin: "0px 0px -80px" });
-  [".go", ".site-footer"].map((s) => document.querySelector(s)).forEach((f) => watch.observe(f));
-  bar.querySelector("a:last-child").addEventListener("click", (e) => { e.preventDefault(); document.querySelector(".go [data-offer]").click(); });
+  settle();
+  bar.querySelector(".book").addEventListener("click", (e) => { e.preventDefault(); document.querySelector(".go [data-offer]").click(); });
   // The previews (this computer and the github.io link) show it on every load. Real visitors get it once in three days.
   const force = location.protocol === "file:" || ["8752", "8753"].includes(location.port) || location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).has("piedavajums");
   if (!force && Date.now() - seen.get() < 3 * 864e5) return;

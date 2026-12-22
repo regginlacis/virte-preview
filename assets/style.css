@@ -792,6 +792,15 @@ picture{display:contents}
 @media(min-width:701px){main>section.voice{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 48px}.voice .word{align-self:center;display:block}.voice>svg{right:auto;left:30%}.voice .word blockquote{margin-top:64px}.voice .factory{margin:0 calc(var(--edge)*-1) 0 0;min-height:400px}.voice .factory img{position:absolute;inset:0;height:100%}.voice .factory figcaption{left:24px;bottom:24px;font-size:20px}}
 @media(min-width:1900px){.voice .factory{margin-right:0}}
 .offer h2:focus{outline:0}
+/* the bar at the bottom of a phone: same buttons as on the first screen */
+.phone-bar .button,.phone-bar .button.call{margin:0;min-height:52px;display:grid;place-items:center;flex:none;padding:8px 22px;border-radius:14px;font-size:18px;font-weight:650;line-height:1.2;white-space:nowrap}
+.phone-bar .button.call{background:#e4ebee;color:#14262e}
+.phone-bar .button.call:hover{background:#d3dde2}
+.phone-bar.is-away~.offer-tab{bottom:24px}
+.offer-tab{min-height:56px;padding:8px 24px;font-size:18px;font-weight:650}
+@media(max-width:760px){.phone-bar{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgb(20 38 46/.14)}.offer-tab{display:none}body:has(.phone-bar .book) .site-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(max-width:359px){.phone-bar .button,.phone-bar .button.call{padding-inline:14px;font-size:17px}}
+@media(min-width:761px){.voice .factory figcaption{left:0;top:24px;bottom:auto;padding:10px 14px 10px 16px;border-radius:0 4px 4px 0;font-size:18px}}
 /* thank-you page: one screen of clear water */
 .thank{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#06506f;color:#fff;-webkit-tap-highlight-color:transparent}
 .water{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
@@ -805,20 +814,20 @@ picture{display:contents}
 .won h1{margin:0;font-size:clamp(42px,12.4vw,92px);font-weight:800;line-height:1;letter-spacing:-.05em;overflow-wrap:anywhere;text-wrap:balance}
 .prize{margin:20px 0 0;font-size:18px;line-height:1.4;text-wrap:balance}
 .prize b{display:block;margin-bottom:4px;font-size:clamp(23px,6.4vw,34px);font-weight:750;line-height:1.15;letter-spacing:-.03em}
-.call{margin:28px 0 0;font-size:18px;line-height:1.4;text-wrap:balance}
+.heard{margin:28px 0 0;font-size:18px;line-height:1.4;text-wrap:balance}
 .own,.won .test{margin:8px 0 0;font-size:16px;line-height:1.4}
 .own a{display:inline-block;padding:6px 0;color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .won .test:empty{display:none}
 .tiny{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:12px var(--edge) max(12px,env(safe-area-inset-bottom));background:var(--dark);font-size:15px}
 .tiny a{padding:8px 0;color:inherit}
-@media(min-width:701px){.prize,.call{font-size:21px}.own,.won .test{font-size:17px}}
-@media(min-width:701px) and (max-height:820px){.thank main{padding-block:4px 16px}.mark{height:clamp(96px,17svh,132px);margin-bottom:24px}.won h1{font-size:clamp(48px,10svh,76px)}.prize{margin-top:14px}.call{margin-top:18px}.own,.won .test{margin-top:4px}}
-@media(max-width:700px) and (max-height:700px){.thank main{padding-block:4px 12px}.mark{height:84px;margin-bottom:18px}.won h1{font-size:38px}.prize{margin-top:12px}.call{margin-top:16px}}
-@media(max-height:480px){.mark{height:64px;margin-bottom:12px}.won h1{font-size:40px}.prize{margin-top:8px}.call{margin-top:10px}}
+@media(min-width:701px){.prize,.heard{font-size:21px}.own,.won .test{font-size:17px}}
+@media(min-width:701px) and (max-height:820px){.thank main{padding-block:4px 16px}.mark{height:clamp(96px,17svh,132px);margin-bottom:24px}.won h1{font-size:clamp(48px,10svh,76px)}.prize{margin-top:14px}.heard{margin-top:18px}.own,.won .test{margin-top:4px}}
+@media(max-width:700px) and (max-height:700px){.thank main{padding-block:4px 12px}.mark{height:84px;margin-bottom:18px}.won h1{font-size:38px}.prize{margin-top:12px}.heard{margin-top:16px}}
+@media(max-height:480px){.mark{height:64px;margin-bottom:12px}.won h1{font-size:40px}.prize{margin-top:8px}.heard{margin-top:10px}}
 /* the page turns into water: a soft change instead of a white blink. The logo stands in the same place on both */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}}
 /* the words come up as the first ring passes them */
-@media(prefers-reduced-motion:no-preference){.won h1,.won p{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.won h1{animation-delay:.75s}.prize{animation-delay:1s!important}.call{animation-delay:1.25s!important}.own,.won .test{animation-delay:1.45s!important}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+@media(prefers-reduced-motion:no-preference){.won h1,.won p{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.won h1{animation-delay:.75s}.prize{animation-delay:1s!important}.heard{animation-delay:1.25s!important}.own,.won .test{animation-delay:1.45s!important}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
 /* privacy and 404: the same header and footer */
 .plain .site-header{position:static;background:var(--dark)}
 .plain main>section{padding-block:40px 0}
