@@ -413,13 +413,16 @@ section>h2+.lead,.enquire .lead{margin:var(--step) 0 0;font-size:18px;line-heigh
 .terms p{margin:16px 0 0;font-size:16px;line-height:1.5}
 /* form */
 .enquire{background:var(--panel)!important;color:#14262e!important;--quiet:#14262e;--mark:var(--action)}
-.enquire address a:first-child{color:var(--action)}
-.enquire .enquiry{background:#fff;color:#14262e;--quiet:#4a5b63;padding:var(--step);border-radius:8px;gap:var(--step)}
+.enquire{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:36px 32px}
+.enquire .enquiry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:0;background:none;color:#14262e;--quiet:#4a5b63}
+.enquire .enquiry:not(.is-sent)>div{display:contents}
+.enquire .enquiry label{grid-column:1/-1}
+.enquire .enquiry input{min-height:54px;background:#fff;font-size:18px}
+.enquire .enquiry .button{order:1;min-height:54px;padding-inline:18px;white-space:nowrap}
+.enquire .enquiry .error,.enquire .enquiry .consent,.enquire .enquiry [role=status]{order:2;grid-column:1/-1;margin:0}
 .enquire .enquiry h2{display:none}
 .enquire .button{background:var(--go);color:#fff}
 .enquire .button:hover{background:var(--go-hover)}
-.enquire address{margin-top:var(--step);gap:0}
-.enquire a[href^="mailto"],.enquire a[href*="maps"]{display:inline-block;padding-block:9px}
 /* footer */
 .site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--step) 32px;padding-block:24px 16px;background:var(--dark);color:#fff;border-top:6px solid var(--grass);font-size:15px}
 .foot-logo{display:flex;align-items:center;gap:var(--step)}
@@ -428,7 +431,7 @@ section>h2+.lead,.enquire .lead{margin:var(--step) 0 0;font-size:18px;line-heigh
 .site-footer .foot-links{display:flex;flex-wrap:wrap;gap:0 28px}
 .foot-links a{padding-block:12px;color:#fff;font-weight:600;font-size:16px;line-height:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .foot-links a:hover{text-decoration-thickness:2px}
-.foot-legal{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;color:#c9d8de}
+.foot-legal{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin:0;color:#c9d8de}
 .foot-legal a{color:#fff;padding-block:11px;margin-block:-11px}
 /* always in reach */
 .phone-bar .button:not(.call){background:var(--go);color:#fff}
@@ -470,7 +473,7 @@ html:has(.offer[open]){overflow:hidden}
 .offer-kits input:focus-visible+span{outline:3px solid #006288;outline-offset:2px}
 .offer.is-later .offer-kits,.offer.is-later .offer-big small{display:none}
 /* small phones */
-@media(max-width:359px){.hero-van .cost-line{gap:10px;font-size:14px}.hero-van .cost-line b{font-size:38px}.hero-van .rating{font-size:13px;gap:6px}.stars{width:75px;height:14px}.stars i{-webkit-mask-size:15px 14px;mask-size:15px 14px}.head-shop{font-size:15px}.site-header{gap:10px}}
+@media(max-width:359px){.enquire .enquiry .button,.enquire .enquiry input{grid-column:1/-1}.hero-van .cost-line{gap:10px;font-size:14px}.hero-van .cost-line b{font-size:38px}.hero-van .rating{font-size:13px;gap:6px}.stars{width:75px;height:14px}.stars i{-webkit-mask-size:15px 14px;mask-size:15px 14px}.head-shop{font-size:15px}.site-header{gap:10px}}
 @media(max-width:900px) and (max-height:700px){.hero-van>.hero-photo{height:23svh}.hero-van>.words{padding-top:14px}.rating{margin-bottom:8px;font-size:14px}.hero-van .lead{margin-top:10px;font-size:16px}.hero-van .cost-line{font-size:15px}.hero-van .cost-line b{font-size:42px}.go{margin-top:14px;gap:8px}.go .button{min-height:50px;padding-block:8px}}
 @media(max-width:700px) and (max-height:600px){.offer-top{min-height:0;padding:12px 110px 12px 20px}.offer-big{font-size:50px}.offer-top h2{font-size:19px;margin-top:4px}.offer-top img{height:120px;top:52px}.offer-kits legend{display:none}.offer-kits span{padding:5px 10px}.offer-kits b{font-size:26px}.offer .enquiry{gap:8px}.offer-body{padding-top:10px}}
 /* tablets */
@@ -524,7 +527,7 @@ h2{font-size:clamp(46px,4.4vw,64px)}
 .kit-photo{margin-inline:0}
 #cenas{padding-block:72px}
 .plan .price b{font-size:64px}
-.enquire .enquiry{padding:24px}
+.enquire{grid-template-columns:minmax(0,1fr) minmax(0,calc(460px*var(--u,1)));align-items:center;gap:48px;padding-block:44px 40px}
 .offer-tab{right:24px;bottom:24px;min-height:52px;padding:8px 20px;font-size:17px}
 .phone-bar.is-away~.offer-tab{bottom:24px}
 .offer-tab b{font-size:26px}
