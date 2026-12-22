@@ -1,7 +1,33 @@
 const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const online = location.protocol.startsWith("http");
-const preview = true || !online || ["localhost", "127.0.0.1"].includes(location.hostname);
+const sendTo = "", sendKey = "";
+const preview = !sendTo || !online || (["localhost", "127.0.0.1"].includes(location.hostname) && !sendTo.startsWith("http://localhost"));
+// Which advert or page the visitor came from. It is read from the address, nothing is stored.
+function cameFrom() {
+  const asked = new URLSearchParams(location.search), named = ["utm_source", "utm_medium", "utm_campaign"].map((k) => asked.get(k)).filter(Boolean).join(" / ");
+  if (named) return named;
+  if (asked.has("gclid")) return "Google reklāma";
+  if (asked.has("fbclid")) return "Facebook vai Instagram";
+  try { return new URL(document.referrer).hostname; } catch { return "Tieši"; }
+}
+// Sends one enquiry. A broken connection or a busy server gets a second try; a refusal does not.
+async function send(form) {
+  const v = (n) => form.elements[n]?.value.trim() || "", phone = "+371 " + v("phone").replace(/\D/g, "");
+  const body = new URLSearchParams({ "Vārds": v("name"), "Telefons": phone, "Komplekts": v("komplekts"), "Piedāvājums": v("piedavajums"), "Avots": cameFrom(), "Lapa": location.origin + location.pathname });
+  if (sendKey) { body.set("access_key", sendKey); body.set("from_name", "VIRTE lapa"); body.set("subject", "Jauns pieteikums: " + v("name") + ", " + phone); }
+  for (let turn = 1; ; turn++) {
+    let answer, status = 0;
+    try {
+      const response = await fetch(sendTo, { method: "POST", headers: { Accept: "application/json" }, body, signal: AbortSignal.timeout?.(15000) });
+      status = response.status;
+      answer = await response.json();
+      if (response.ok && (answer.success === true || answer.ok === true)) return;
+    } catch {}
+    if (turn === 2 || (status >= 400 && status < 500) || answer?.success === false) throw new Error("Form returned " + status);
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
 
 // Menu
 const menuButton = one(".menu-button");
@@ -141,21 +167,19 @@ all("form.enquiry").forEach((form) => {
       return;
     }
     one("[name=page]", form).value = location.href;
+    if (submit.disabled) return;
     submit.disabled = true;
     submit.textContent = form.dataset.sending;
     status.textContent = "";
     try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      });
-      if (!response.ok) throw new Error(`Form returned ${response.status}`);
+      await send(form);
       form.classList.add("is-sent");
       status.textContent = form.dataset.sent;
       dispatchEvent(new CustomEvent("lead", { detail: { form: form.name } }));
     } catch {
-      status.textContent = form.dataset.failed;
+      const call = document.createElement("a");
+      call.href = "tel:+37129620679"; call.textContent = "29 620 679";
+      status.replaceChildren(form.dataset.failed + " ", call, ".");
       submit.disabled = false;
       submit.textContent = label;
     }

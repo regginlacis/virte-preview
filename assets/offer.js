@@ -39,7 +39,7 @@
       // A sent form goes to its own page, so ads can count it there. The name and number stay in this tab, never in the address.
       if (!document.documentElement.dataset.single) {
         const v = (n) => form.elements[n]?.value?.trim() || "", kit = kits.find((k) => v("komplekts").includes(k.model));
-        try { sessionStorage.setItem("paldies", JSON.stringify({ name: v("name"), phone: v("phone"), kit: left > 0 && kit ? kit.name + ", " + kit.price : "", test: status.textContent === form.dataset.preview ? status.textContent : "" })); } catch {}
+        try { sessionStorage.setItem("paldies", JSON.stringify({ name: v("name"), phone: v("phone"), kit: kit ? { name: kit.name, model: kit.model, price: kit.price } : null, test: status.textContent === form.dataset.preview })); } catch {}
         seen.set(); box.close(); form.reset(); status.textContent = "";
         return location.assign("paldies.html");
       }
