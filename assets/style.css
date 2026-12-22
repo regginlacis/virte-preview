@@ -765,6 +765,32 @@ main>section.voice{position:relative;overflow:hidden;margin:0;padding:44px var(-
 .voice img{display:block;align-self:end;width:auto;height:190px;margin:20px 0 -14px}
 @media(min-width:701px){main>section.voice{padding-top:0}.voice>svg{right:4%;top:-20%;height:150%}.voice figure{grid-template-columns:minmax(0,1fr) auto;gap:0 56px}.voice blockquote{grid-column:1;margin-top:64px;font-size:clamp(34px,3.9vw,54px);line-height:1.08}.voice figcaption{grid-column:1;margin:28px 0 60px;font-size:18px}.voice figcaption b{font-size:22px}.voice img{grid-column:2;grid-row:1/3;height:clamp(240px,25vw,330px);margin:44px 0 -22px}}
 @media(min-width:3200px){.voice figure{zoom:var(--u)}}
+/* a phone gets smaller pictures, cut for a narrow screen */
+@media(max-width:500px){.yard img{object-position:42% 100%}}
+picture{display:contents}
+@media(max-width:359px){.yard{--fade:linear-gradient(#101d14,rgb(16 29 20/.88) 34%,rgb(16 29 20/0) 72%)}}
+/* how wide each tank really is; the line is as long as the tank without its pipes */
+.pits .pit>img{grid-column:1}
+.wide{grid-row:1;grid-column:1;align-self:end;box-sizing:border-box;display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:700;line-height:1;white-space:nowrap}
+.wide::before,.wide::after{content:"";flex:1;height:11px;border-left:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.wide::after{border-left:0;border-right:2px solid}
+@media(max-width:700px){.pits .pit>img{margin-bottom:30px}.two{margin-bottom:36px}.pit:nth-of-type(1) .wide{width:78%;max-width:170px;padding-inline:6%;justify-self:start}.pit:nth-of-type(2) .wide{width:92%;max-width:200px;padding-inline:7%;justify-self:end}}
+@media(min-width:701px){.wide{grid-row:1/7;align-self:start;padding-inline:8px}}
+@media(min-width:701px) and (max-width:999px){.pits{--tank:min(28vw,250px)}.pits .pit>img{grid-row:1;height:var(--tank);max-width:none;justify-self:start;margin-bottom:34px}.wide{grid-row:1;align-self:end;justify-self:start;margin:0}.pits .pit h3,.pits .pit .price,.pits .pit .does,.pits .pit .button{grid-column:1/-1}.pits .pit h3{padding-top:0}.two{margin:14px 8px 38px 0}.pit:nth-of-type(1) .wide{width:calc(var(--tank)*.669)}.pit:nth-of-type(2) .wide{width:calc(var(--tank)*.787)}}
+@media(min-width:1000px){.wide{margin-top:calc(min(18vw,264px) + 2px);font-size:18px}}
+/* the promise from the offer */
+.promise{grid-row:7;grid-column:1/-1;margin:24px 0 0;font-size:16px;line-height:1.45;color:#fff}
+.promise b{display:block;margin-bottom:6px;font-size:24px;font-weight:750;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+@media(max-width:999px){.fine{grid-row:8}}
+@media(min-width:1000px){.promise{margin-top:44px;padding-top:24px;border-top:2px solid rgb(255 255 255/.28);display:flex;align-items:baseline;justify-content:space-between;gap:32px;font-size:17px}.promise b{margin:0;font-size:clamp(24px,2.2vw,30px)}}
+/* the factory stands next to the client's words */
+.voice .deep{grid-area:auto}
+.voice .factory{position:relative;display:block;margin:0 calc(var(--edge)*-1)}
+.voice .factory img{display:block;width:100%;height:min(56vw,420px);margin:0;object-fit:cover;object-position:30% 34%}
+.voice .factory figcaption{position:absolute;left:var(--edge);bottom:16px;margin:0;padding:10px 16px;border-radius:4px;background:#14262e;font-size:18px;font-weight:650;line-height:1.3}
+@media(max-width:700px){.voice>svg{top:-24px;height:430px}main>section.voice{padding-top:36px}.voice .word figcaption{margin:20px 0 28px}.voice .factory img{height:min(50vw,420px)}main>section.kit{padding-block:32px}main>section#cenas.ground{padding-bottom:28px}.ground .say{margin:12px 0}}
+@media(min-width:701px){main>section.voice{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 48px}.voice .word{align-self:center;display:block}.voice>svg{right:auto;left:30%}.voice .word blockquote{margin-top:64px}.voice .factory{margin:0 calc(var(--edge)*-1) 0 0;min-height:400px}.voice .factory img{position:absolute;inset:0;height:100%}.voice .factory figcaption{left:24px;bottom:24px;font-size:20px}}
+@media(min-width:1900px){.voice .factory{margin-right:0}}
 .offer h2:focus{outline:0}
 /* thank-you page: one screen of clear water */
 .thank{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#06506f;color:#fff;-webkit-tap-highlight-color:transparent}
