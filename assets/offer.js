@@ -1,5 +1,5 @@
 (() => {
-  const offer = {"seconds":3,"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
+  const offer = {"wait":{"kit":3,"prices":6,"latest":40},"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
   const box = document.querySelector(".offer"), q = (s) => box.querySelector(s);
   const left = Math.ceil((new Date(offer.ends) - Date.now()) / 864e5);
   if (left <= 0) {
@@ -63,5 +63,13 @@
   document.addEventListener("click", (e) => { if (e.target.closest("[data-offer]")) opened = true; });
   addEventListener("lead", () => { sent = true; seen.set(); });
   const open = () => { if (sent || box.open || opened) return; if (busy()) return setTimeout(open, 5000); box.showModal(); };
-  setTimeout(open, offer.seconds * 1000);
+  // First the page, then the question: time counts only while the kit or the prices are on the screen.
+  const looked = { kit: 0, prices: 0, latest: 0 }, places = { kit: document.querySelector(".kit-photo"), prices: document.querySelector(".plan-row") };
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > Math.min(r.height, innerHeight) * .5; };
+  const clock = setInterval(() => {
+    if (document.hidden || box.open) return;
+    looked.latest += .25;
+    for (const k in places) if (inView(places[k])) looked[k] += .25;
+    if (Object.keys(looked).some((k) => looked[k] >= offer.wait[k])) { clearInterval(clock); open(); }
+  }, 250);
 })();
