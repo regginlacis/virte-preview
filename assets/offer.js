@@ -70,10 +70,13 @@
   // First the page, then the question: time counts only while the kit or the prices are on the screen.
   const looked = { kit: 0, prices: 0, latest: 0 }, places = { kit: document.querySelector(".kit-photo"), prices: document.querySelector(".plan-row") };
   const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > Math.min(r.height, innerHeight) * .5; };
+  // Never in the middle of scrolling: it waits until the page has stood still for a moment.
+  let moved = 0;
+  addEventListener("scroll", () => { moved = performance.now(); }, { passive: true });
   const clock = setInterval(() => {
     if (document.hidden || box.open) return;
     looked.latest += .25;
     for (const k in places) if (inView(places[k])) looked[k] += .25;
-    if (Object.keys(looked).some((k) => looked[k] >= offer.wait[k])) { clearInterval(clock); open(); }
+    if (performance.now() - moved > 700 && Object.keys(looked).some((k) => looked[k] >= offer.wait[k])) { clearInterval(clock); open(); }
   }, 250);
 })();
