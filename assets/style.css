@@ -464,7 +464,7 @@ html:has(.offer[open]){overflow:hidden}
 .offer .consent{margin:0}
 .offer .enquiry [role=status]:empty{display:none}
 .offer-no{display:block;min-height:44px;margin:0 auto;padding:8px 14px;border:0;background:none;color:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
-.offer-kits{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.offer-kits{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .offer-kits legend{padding:0;margin-bottom:6px;font-size:16px}
 .offer-kits label{position:relative;display:block;margin:0;cursor:pointer}
 .offer .enquiry .offer-kits input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
@@ -575,3 +575,7 @@ h2{font-size:clamp(48px,4.6vw,68px)}
 @keyframes offer{from{transform:translateY(60px)}}
 @keyframes lower{from{transform:translateY(-90px)}}
 @media(prefers-reduced-motion:reduce){.phone-bar,.foot-links svg{transition:none}}
+.offer-kits span{padding-inline:10px!important}
+.offer-kits b{font-size:20px!important}
+.offer-kits label:last-child b{font-size:16px!important;line-height:23px;letter-spacing:-.02em}
+@media(max-width:359px){.offer-kits{gap:6px}.offer-kits span{padding-inline:7px!important}.offer-kits b{font-size:18px!important}.offer-kits label:last-child b{font-size:14px!important}}

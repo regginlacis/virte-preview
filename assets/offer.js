@@ -1,5 +1,5 @@
 (() => {
-  const offer = {"wait":{"kit":3,"prices":6,"latest":40},"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
+  const offer = {"wait":{"kit":3,"prices":6,"latest":40},"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
   const box = document.querySelector(".offer"), q = (s) => box.querySelector(s);
   const left = Math.ceil((new Date(offer.ends) - Date.now()) / 864e5);
   if (left <= 0) {
@@ -24,10 +24,14 @@
   kit.addEventListener("focusin", (e) => name(part(e)));
   if (matchMedia("(hover: none)").matches) name("0");
   const seen = { get: () => { try { return Number(localStorage.getItem("offer")); } catch { return 0; } }, set: () => { try { localStorage.setItem("offer", Date.now()); } catch {} } };
+  // "Nezinu" asks for advice, so the button says that we will call.
+  const go = q("[type=submit]"), usual = go.textContent, choice = () => { if (left > 0) go.textContent = q("#o-kit-nezinu").checked ? "Piezvaniet man" : usual; };
+  box.addEventListener("change", choice);
   let sent = false, opened = false;
   document.querySelectorAll("[data-offer]").forEach((b) => b.addEventListener("click", () => {
     const kit = box.querySelector("#o-kit-" + b.dataset.offer);
     if (kit) kit.checked = true;
+    choice();
     box.showModal();
   }));
   // After closing, a small button stays so the visitor can open the offer again. It steps aside
