@@ -1,5 +1,5 @@
 (() => {
-  const offer = {"seconds":3,"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts par 2026. gada cenu līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","people":"2–4 cilvēkiem","price":"2600 €"},{"model":"BioVRT-5N","people":"4–6 cilvēkiem","price":"3090 €"}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
+  const offer = {"seconds":3,"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Kanalizācijas komplekts par 2026. gada cenu līdz 31. janvārim","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","people":"2–4 cilvēkiem","price":"2600 €","facts":[["Attīra dienā","600 l"],["Tilpums","1,5 m³"],["Iekārtas diametrs","1,27 m"],["Nosēdakas diametrs","50 cm"]]},{"model":"BioVRT-5N","people":"4–6 cilvēkiem","price":"3090 €","facts":[["Attīra dienā","1000 l"],["Tilpums","2,1 m³"],["Iekārtas diametrs","1,5 m"],["Nosēdakas diametrs","60 cm"]]}],"after":{"big":"0 €","title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
   const box = document.querySelector(".offer"), q = (s) => box.querySelector(s);
   const left = Math.ceil((new Date(offer.ends) - Date.now()) / 864e5);
   if (left <= 0) {
@@ -32,7 +32,7 @@
   }));
   // After closing, a small button stays so the visitor can open the offer again. It steps aside
   // where it would cover a form or the kit prices, and is gone once a number has been left.
-  const tab = document.querySelector(".offer-tab"), clear = [".quiz", ".enquire .enquiry", ".kit-prices"].map((s) => document.querySelector(s)).filter(Boolean);
+  const tab = document.querySelector(".offer-tab"), clear = [".quiz", ".enquire .enquiry", ".plan-row"].map((s) => document.querySelector(s)).filter(Boolean);
   let left_number = false, waiting = false;
   if (left <= 0) tab.textContent = "Bezmaksas konsultācija";
   const settle = () => { waiting = false; if (tab.hidden) return; const a = tab.getBoundingClientRect();
@@ -74,6 +74,9 @@
     yard.dataset.ground = people === "7+" ? "plain" : soil.startsWith("Smilts") ? "sand" : soil.startsWith("Māls") ? "clay" : "plain";
     yard.dataset.size = people === "2–4" ? "s" : people === "4–6" ? "m" : "l";
     yard.setAttribute("aria-label", yard.dataset.ground === "sand" ? "Zīmējums: māja, iekārta zem zāles, un ūdens iesūcas zemē" : "Zīmējums: māja un iekārta zem zāles, ūdens novadīšana vēl jāizrunā");
+    // The kit that fits the answers is marked further down. Clay or 7+ people: none of them.
+    const fits = people === "7+" || soil.startsWith("Māls") ? -1 : people === "2–4" ? 0 : 1;
+    document.querySelectorAll(".plan").forEach((p, n) => { p.classList.toggle("is-yours", n === fits); p.querySelector(".yours").hidden = n !== fits; });
     set("atbilde", title + (cost ? ", " + cost : ""));
     go(2);
   });
