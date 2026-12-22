@@ -46,7 +46,7 @@
   });
   // After closing, a small button stays so the visitor can open the offer again. It steps aside
   // where it would cover a form, the kit prices or the footer, and is gone once a number has been left.
-  const tab = document.querySelector(".offer-tab"), clear = [".go", ".plan-row", ".enquire .enquiry", ".site-footer"].map((s) => document.querySelector(s)).filter(Boolean);
+  const tab = document.querySelector(".offer-tab"), clear = [".go", ".pits", ".enquire .enquiry", ".site-footer"].map((s) => document.querySelector(s)).filter(Boolean);
   let left_number = false, waiting = false;
   if (left <= 0) tab.textContent = "Bezmaksas konsultācija";
   const settle = () => { waiting = false; if (tab.hidden) return; const a = tab.getBoundingClientRect();
@@ -63,12 +63,7 @@
   const bar = document.querySelector(".phone-bar"), shown = new Set();
   const watch = new IntersectionObserver((list) => { list.forEach((x) => shown[x.isIntersecting ? "add" : "delete"](x.target)); bar.classList.toggle("is-away", shown.size > 0); soon(); }, { rootMargin: "0px 0px -80px" });
   [".go", ".enquire .enquiry", ".site-footer"].map((s) => document.querySelector(s)).forEach((f) => watch.observe(f));
-  // Once the prices are on the screen the bar books the kit in view instead of pointing to the prices.
-  const cta = bar.querySelector("a:last-child"), plans = [...document.querySelectorAll(".plan")];
-  const middle = (p) => { const r = p.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); };
-  let book = false;
-  if (plans.length) new IntersectionObserver(([e]) => { book = e.isIntersecting || e.boundingClientRect.top < 0; }, { rootMargin: "0px 0px -35%" }).observe(document.querySelector(".plan-row"));
-  cta.addEventListener("click", (e) => { e.preventDefault(); if (!book) return document.querySelector(".go [data-offer]").click(); plans.sort((a, b) => middle(a) - middle(b))[0].querySelector("[data-offer]").click(); });
+  bar.querySelector("a:last-child").addEventListener("click", (e) => { e.preventDefault(); document.querySelector(".go [data-offer]").click(); });
   // The previews (this computer and the github.io link) show it on every load. Real visitors get it once in three days.
   const force = location.protocol === "file:" || ["8752", "8753"].includes(location.port) || location.hostname.endsWith(".github.io") || new URLSearchParams(location.search).has("piedavajums");
   if (!force && Date.now() - seen.get() < 3 * 864e5) return;
@@ -78,7 +73,7 @@
   addEventListener("lead", () => { sent = true; seen.set(); });
   const open = () => { if (sent || box.open || opened) return; if (busy()) return setTimeout(open, 5000); box.showModal(); };
   // First the page, then the question: time counts only while the kit or the prices are on the screen.
-  const looked = { kit: 0, prices: 0, latest: 0 }, places = { kit: document.querySelector(".kit-photo"), prices: document.querySelector(".plan-row") };
+  const looked = { kit: 0, prices: 0, latest: 0 }, places = { kit: document.querySelector(".kit-photo"), prices: document.querySelector(".pits") };
   const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > Math.min(r.height, innerHeight) * .5; };
   // Never in the middle of scrolling: it waits until the page has stood still for a moment.
   let moved = 0;
