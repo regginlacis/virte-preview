@@ -31,6 +31,9 @@
     pick(b.dataset.offer);
     box.showModal();
   }));
+  // A tap made before this file had loaded was kept by the small script in the head: answer it now.
+  window.offerReady = true;
+  if (window.early) setTimeout(() => window.early.click());
   // A sent form opens the thank-you over the page and the address becomes paldies.html, so ads can count it there.
   // Reloading that address shows the same thank-you as a page. The name and number stay in this tab, never in the address.
   const done = document.querySelector(".done"), online = location.protocol.startsWith("http") && !document.documentElement.dataset.single, was = document.title;
