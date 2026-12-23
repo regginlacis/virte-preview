@@ -777,16 +777,7 @@ main>section#cenas.ground{padding-bottom:64px}
 
 @media(min-width:861px) and (min-height:601px) and (max-height:760px){.offer-tank{margin-bottom:-40px}}
 
-/* VARIANT B. The tanks stand in the yard and sink 2 m into the ground while the page is scrolled. */
-.pits{--rise:62%}
-@keyframes sink{from{translate:0 calc(var(--rise)*-1)}}
-@keyframes measure{0%,84%{opacity:0}}
-@media(prefers-reduced-motion:no-preference) and (min-height:561px){@supports(animation-timeline:view()){
-.ground{view-timeline:--ground block}
-.pits .pit>img,.pits .two,.pits .wide{animation:sink linear both;animation-timeline:--ground;animation-range:entry 10svh entry 60svh}
-.pits .two,.pits .wide{animation-name:measure}}
-.by-hand .pit>img{translate:0 calc(var(--rise)*(var(--sunk,1) - 1))}
-.by-hand .two,.by-hand .wide{opacity:calc((var(--sunk,1) - .84)*6.25)}}
+/* Shorter texts, larger yard photo on phones. */
 .fine:empty{display:none}
 .extra{margin:16px 0 0;font-size:16px;line-height:1.5;color:#4a5b63;text-wrap:balance}
 @media(max-width:700px){main>section.kit{padding-bottom:32px}}
