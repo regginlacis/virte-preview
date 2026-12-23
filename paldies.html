@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#06506f">
 <link rel="icon" href="assets/virte-v.png" type="image/png" sizes="512x512"><link rel="icon" href="assets/virte-v.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="assets/virte-v.png">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=mxz4x8t6">
+<link rel="stylesheet" href="assets/style.css?v=mxzura2l">
 </head>
 <body class="thank">
 <canvas class="water" aria-hidden="true"></canvas>
@@ -21,21 +21,8 @@
 <p class="own">Numurs nepareizs? <a href="tel:+37129620679">Zvani 29&nbsp;620&nbsp;679</a></p>
 <p class="test"></p>
 </div></main>
-<footer class="tiny"><span>SIA "VIRTE Tehnoloģijas"</span><a href="privacy.html">Privātums</a></footer>
-<script>(() => {
-  const one = (s) => document.querySelector(s);
-  let d; try { d = JSON.parse(sessionStorage.getItem("paldies")); } catch {}
-  if (!d) return;
-  // The first name, the way it is said when speaking to somebody: Jānis, Jāni. Mārtiņš, Mārtiņ.
-  let name = (d.name || "").trim().split(/\s+/)[0];
-  if (name) name = name[0].toLocaleUpperCase("lv") + name.slice(1);
-  if (name.length > 4 && /[^s]is$/.test(name)) name = name.slice(0, -1); else if (/ņš$/.test(name)) name = name.slice(0, -1);
-  const intime = Date.now() <= new Date("2027-01-31T23:59:59+02:00");
-  one("h1").textContent = (intime ? "Tu paspēji" : "Paldies") + (name ? ", " + name : "") + "!";
-  if (intime) { one(".prize b").textContent = d.kit ? d.kit.name + " par " + d.kit.price.replace(" ", "\u00a0") : "Komplekts par 2026.\u00a0gada cenu"; if (!d.kit) one(".prize span").innerHTML = "Tā ir tava, ja&nbsp;līgumu noslēdzam līdz 31.&nbsp;janvārim."; one(".prize").hidden = false; }
-  if (d.phone) one(".heard").textContent = "Pieteikums ir saņemts. Piezvanīsim*.".replace("*", " uz " + d.phone.replaceAll(" ", "\u00a0"));
-  if (d.test) one(".test").textContent = "Šis ir priekšskatījums, tāpēc numurs nekur netika nosūtīts.";
-})();</script>
-<script src="assets/udens.js?v=mxz4x8wa"></script>
+<footer class="tiny"><span>SIA „VIRTE Tehnoloģijas”</span><a href="privacy.html">Privātuma politika</a></footer>
+<script src="assets/paldies.js?v=mxzura5w"></script>
+<script src="assets/udens.js?v=mxzura5w"></script>
 </body>
 </html>

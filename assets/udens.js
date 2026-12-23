@@ -1,7 +1,8 @@
-// Clear water on the thank-you page. One drop falls, the rings open and VIRTE's V shows under the water.
+// Clear water behind the thank-you, on its own page and in the pop-up: udens(canvas). One drop falls, the rings open and VIRTE's V shows under the water.
 // A tap or a click anywhere makes a new drop. Without WebGL the page keeps its plain blue and the plain V.
-(() => {
-  const canvas = document.querySelector(".water"), mark = document.querySelector(".mark"), words = document.querySelector(".won");
+window.udens = (canvas) => {
+  if (canvas.again) return canvas.again();
+  const root = canvas.parentElement, mark = root.querySelector(".mark"), words = root.querySelector(".won");
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power", preserveDrawingBuffer: true });
   if (!gl) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,32 +76,36 @@ void main(){
   const born = performance.now(), now = () => (performance.now() - born) / 1000;
   const drop = (x, y, force) => { drops.set([x, y, now(), force], next * 4); next = next % 7 + 1; wake(); };
   function measure() {
-    const w = innerWidth, h = document.documentElement.clientHeight > innerHeight ? document.documentElement.clientHeight : innerHeight;
+    const box = canvas.getBoundingClientRect(), w = box.width, h = box.height;
+    if (!w) return;
     scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1300000 / (w * h)));
     canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const m = mark.getBoundingClientRect(), top = canvas.getBoundingClientRect().top, cx = m.left + m.width / 2, cy = m.top + m.height / 2 - top;
-    const t = words.querySelector("h1").getBoundingClientRect(), b = words.getBoundingClientRect(), y1 = t.top - top + 12, y2 = b.bottom - top;
-    let half = 0; for (const p of words.querySelectorAll("h1,p")) { const r = document.createRange(); r.selectNodeContents(p); half = Math.max(half, r.getBoundingClientRect().width / 2); }
+    const m = mark.getBoundingClientRect(), top = box.top, cx = m.left + m.width / 2 - box.left, cy = m.top + m.height / 2 - top;
+    const t = words.querySelector("h1,h2").getBoundingClientRect(), b = words.getBoundingClientRect(), y1 = t.top - top + 12, y2 = b.bottom - top;
+    let half = 0; for (const p of words.querySelectorAll("h1,h2,p")) { const r = document.createRange(); r.selectNodeContents(p); half = Math.max(half, r.getBoundingClientRect().width / 2); }
     gl.uniform1f(u.H, h); gl.uniform1f(u.S, scale); gl.uniform3f(u.M, cx, cy, m.height / room); gl.uniform4f(u.B, cx, (y1 + y2) / 2, half, (y2 - y1) / 2);
     drops[0] = cx; drops[1] = cy;
   }
   function draw() { gl.uniform1f(u.T, still ? 6 : now()); gl.uniform4fv(u.D, drops); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function frame() {
-    if (document.hidden || now() > awake) { running = false; return; }
+    if (document.hidden || now() > awake || !canvas.offsetWidth) { running = false; return; }
     draw(); requestAnimationFrame(frame);
   }
   // It rests after half a minute, so it does not use the battery for nothing.
   function wake() { awake = now() + 30; if (!running && !still) { running = true; requestAnimationFrame(frame); } }
 
   drops[2] = still ? -20 : .3; drops[3] = 1;
-  measure(); draw(); document.body.classList.add("has-water");
+  measure(); draw(); root.classList.add("has-water");
+  // Opened a second time: calm water, new words, and the first drop falls again.
+  canvas.again = () => { for (let i = 3; i < 32; i += 4) drops[i] = 0; drops[2] = still ? -20 : now() + .3; drops[3] = 1; measure(); draw(); wake(); if (!still) setTimeout(() => drop(drops[0], drops[1], .55), 950); };
   if (still) { addEventListener("resize", () => { measure(); draw(); }); return; }
   wake();
   // A second, smaller drop right after the first, the way it happens with real water.
   setTimeout(() => drop(drops[0], drops[1], .55), 950);
-  addEventListener("pointerdown", (e) => { if (!e.target.closest("a,button,.cookies")) drop(e.clientX, e.clientY - canvas.getBoundingClientRect().top, .9); });
+  addEventListener("pointerdown", (e) => { const b = canvas.getBoundingClientRect(); if (b.width && !e.target.closest("a,button,.cookies")) drop(e.clientX - b.left, e.clientY - b.top, .9); });
   addEventListener("resize", () => { measure(); wake(); });
   document.addEventListener("visibilitychange", () => document.hidden || wake());
   document.fonts?.ready.then(() => { measure(); wake(); });
-})();
+};
+if (document.body.classList.contains("thank")) window.udens(document.querySelector(".water"));
