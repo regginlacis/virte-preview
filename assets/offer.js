@@ -33,6 +33,12 @@
   }));
   // A tap made before this file had loaded was kept by the small script in the head: answer it now.
   window.offerReady = true;
+  // The tanks sink into the ground as the page is scrolled. Browsers with scroll timelines do it in css alone; the rest get the same position from here.
+  const ground = document.querySelector(".ground");
+  if (!CSS.supports("animation-timeline: view()") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const sink = () => ground.style.setProperty("--sunk", Math.min(1, Math.max(0, ((innerHeight - ground.getBoundingClientRect().top) / innerHeight - .1) / .5)));
+    ground.classList.add("by-hand"); sink(); addEventListener("scroll", sink, { passive: true }); addEventListener("resize", sink);
+  }
   if (window.early) setTimeout(() => window.early.click());
   // A sent form opens the thank-you over the page and the address becomes paldies.html, so ads can count it there.
   // Reloading that address shows the same thank-you as a page. The name and number stay in this tab, never in the address.
