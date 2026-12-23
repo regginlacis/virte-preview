@@ -784,12 +784,15 @@ main>section#cenas.ground{padding-bottom:64px}
 @media(min-width:701px){main>section.kit{grid-template-rows:auto auto auto}.kit>.kit-photo{grid-row:1/4}.extra{grid-column:2;grid-row:3;align-self:start;margin-top:16px}}
 @media(max-width:700px){.yard{height:min(66%,122vw)}}
 
-/* The offer right under the headline. */
-.hero-van .deal{max-width:17em;font-size:20px;font-weight:600;line-height:1.4;text-wrap:balance}
-.hero-van .deal+.cost-line{margin-top:24px}
-@media(min-width:901px){.hero-van .deal{font-size:26px}.hero-van .deal+.cost-line{margin-top:32px}}
-@media(max-width:700px) and (max-height:700px){.hero-van .deal{font-size:18px}.hero-van .deal+.cost-line{margin-top:16px}}
-@media(min-width:560px) and (max-height:560px){.hero-van .deal{font-size:18px;max-width:none}.hero-van .deal+.cost-line{margin-top:12px}}
+/* The headline is the offer: product, price, deadline. */
 .hero-van h1{text-wrap:balance}
-@media(max-width:700px) and (min-height:701px){.hero-van h1{font-size:clamp(32px,10.6vw,58px)}}
+.hero-van h1 span{display:block}
+.hero-van .deal{max-width:21em;font-size:18px;font-weight:500;line-height:1.5;text-wrap:balance}
+@media(max-width:700px) and (min-height:701px){.hero-van h1{font-size:clamp(32px,10.4vw,58px)}}
+@media(min-width:701px) and (max-width:900px) and (min-height:561px){.hero-van h1{font-size:44px}}
+@media(min-width:901px){.hero-van h1{font-size:clamp(42px,min(4.6vw,8.6vh),76px)}.hero-van .deal{font-size:22px}}
+@media(max-width:700px) and (max-height:700px){.hero-van .deal{font-size:16px}}
+@media(min-width:560px) and (max-height:560px){.hero-van .deal{font-size:16px;max-width:none}}
+@media(min-width:701px) and (max-width:900px){.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.88) 26%,rgb(16 29 20/.66) 62%,rgb(16 29 20/0) 92%)}}
+@media(min-width:901px){.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.9) 14%,rgb(16 29 20/.62) 44%,rgb(16 29 20/.5) 58%,rgb(16 29 20/0) 78%)}}
 
