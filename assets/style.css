@@ -338,8 +338,8 @@ h2{font-size:38px;line-height:1.04;letter-spacing:-.035em;margin:0}
 .site-header{position:absolute;z-index:3;inset:0 0 auto;min-height:0;padding-block:18px;background:none;color:#fff}
 .logo img{height:48px;width:auto}
 /* first screen: the yard */
-.hero-van,.hero-van:has(>.yard){position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(calc(100svh - 84px),780px);padding-block:86px 0;overflow:hidden;background:#101d14;color:#fff}
-.yard{position:absolute;z-index:-1;inset:auto 0 0;height:min(62%,112vw);--fade:linear-gradient(#101d14,rgb(16 29 20/.85) 12%,rgb(16 29 20/0) 48%)}
+.hero-van,.hero-van:has(>.yard){position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(calc(100svh - 84px),780px);padding-block:86px 0;overflow:hidden;background:#0f1f2b;color:#fff}
+.yard{position:absolute;z-index:-1;inset:auto 0 0;height:min(62%,112vw);--fade:linear-gradient(#0f1f2b,rgb(15 31 43/.85) 12%,rgb(15 31 43/0) 48%)}
 .yard:after{content:"";position:absolute;inset:-1px;background:var(--fade)}
 .yard img{width:100%;height:100%;object-fit:cover;object-position:27% 100%}
 .hero-van>.words{align-self:stretch;padding:0}
@@ -384,7 +384,7 @@ h2{font-size:38px;line-height:1.04;letter-spacing:-.035em;margin:0}
 @media(max-width:359px){.go .button{padding-inline:16px}}
 @media(max-width:700px) and (max-height:700px){.hero-van,.hero-van:has(>.yard){padding-top:74px;min-height:calc(100svh - 40px)}.logo img{height:40px}.go{margin-top:14px}.go .button{min-height:52px}}
 /* tablets */
-@media(min-width:701px){.go{grid-template-columns:auto auto;justify-content:start}.go .plain i{display:inline}.yard{inset:0 0 0 auto;width:80vw;height:100%;--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.88) 12%,rgb(16 29 20/.5) 28%,rgb(16 29 20/0) 50%)}.yard img{object-position:62% 92%}}
+@media(min-width:701px){.go{grid-template-columns:auto auto;justify-content:start}.go .plain i{display:inline}.yard{inset:0 0 0 auto;width:80vw;height:100%;--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.88) 12%,rgb(15 31 43/.5) 28%,rgb(15 31 43/0) 50%)}.yard img{object-position:62% 92%}}
 /* a phone on its side */
 @media(min-width:560px) and (max-width:900px) and (max-height:560px){.site-header{padding-block:12px}.logo img{height:36px}.hero-van,.hero-van:has(>.yard){min-height:calc(100svh - 28px);padding-block:58px 18px}.go{grid-template-columns:auto auto;justify-content:start;margin-top:12px}.go .button{min-height:48px;padding-block:8px;font-size:16px}}
 /* computers */
@@ -405,7 +405,7 @@ h2{font-size:38px;line-height:1.04;letter-spacing:-.035em;margin:0}
 /* prices on their own colour, edge to edge */
 #cenas{margin:var(--space) calc(var(--edge)*-1) 0;padding:var(--space) var(--edge);background:#e3ecf0}
 /* pop-up: how long the price lasts */
-@media(max-width:700px){.yard{height:min(58%,106vw);--fade:linear-gradient(#101d14,rgb(16 29 20/.9) 16%,rgb(16 29 20/0) 50%)}}
+@media(max-width:700px){.yard{height:min(58%,106vw);--fade:linear-gradient(#0f1f2b,rgb(15 31 43/.9) 16%,rgb(15 31 43/0) 50%)}}
 @media(max-width:700px) and (max-height:700px){.yard{height:46%}}
 @media(max-width:359px){.go .button{padding-inline:12px;font-size:16px;white-space:nowrap}.deep figcaption{right:-24px}}
 @media(min-width:560px) and (max-width:900px) and (max-height:560px){.yard{height:100%}}
@@ -480,7 +480,7 @@ main>section.voice{position:relative;overflow:hidden;margin:0;padding:44px var(-
 /* a phone gets smaller pictures, cut for a narrow screen */
 @media(max-width:500px){.yard img{object-position:42% 100%}}
 picture{display:contents}
-@media(max-width:359px){.yard{--fade:linear-gradient(#101d14,rgb(16 29 20/.88) 34%,rgb(16 29 20/0) 72%)}}
+@media(max-width:359px){.yard{--fade:linear-gradient(#0f1f2b,rgb(15 31 43/.88) 34%,rgb(15 31 43/0) 72%)}}
 /* how wide each tank really is; the line is as long as the tank without its pipes */
 .pits .pit>img{grid-column:1}
 .wide{grid-row:1;grid-column:1;align-self:end;box-sizing:border-box;display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:700;line-height:1;white-space:nowrap}
@@ -653,8 +653,8 @@ main>section#cenas.ground{padding-bottom:64px}
 /* the logo and the headline keep 24 between them, and the photo is darker behind the words */
 .hero-van,.hero-van:has(>.yard){padding-top:90px}
 @media(max-width:700px) and (max-height:700px){.hero-van,.hero-van:has(>.yard){padding-top:76px}}
-@media(min-width:701px){.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.9) 14%,rgb(16 29 20/.6) 36%,rgb(16 29 20/0) 64%)}}
-@media(min-width:701px) and (max-width:900px){.hero-van h1{font-size:50px}.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.88) 26%,rgb(16 29 20/.62) 52%,rgb(16 29 20/0) 84%)}}
+@media(min-width:701px){.yard{--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.9) 14%,rgb(15 31 43/.6) 36%,rgb(15 31 43/0) 64%)}}
+@media(min-width:701px) and (max-width:900px){.hero-van h1{font-size:50px}.yard{--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.88) 26%,rgb(15 31 43/.62) 52%,rgb(15 31 43/0) 84%)}}
 @media(min-width:901px){.hero-van,.hero-van:has(>.yard){padding-top:112px}}
 @media(min-width:560px) and (max-width:900px) and (max-height:560px){.hero-van,.hero-van:has(>.yard){padding-top:64px}.hero-van h1{font-size:34px}}
 /* two lines here, so the corner button passes beside the sign and never has to hide */
@@ -748,11 +748,11 @@ main>section#cenas.ground{padding-bottom:64px}
 @media(max-width:660px) and (max-height:380px){.offer{padding-block:16px}}
 /* The text on the photo always has its own dark ground, however low it ends. */
 .yard{z-index:-2}
-@media(max-width:700px){.hero-van>.words{position:relative}.hero-van>.words:after{content:"";position:absolute;z-index:-1;inset:0 -50vw -72px;background:linear-gradient(rgb(16 29 20/0) 40%,rgb(16 29 20/.46) 62%,rgb(16 29 20/.46) calc(100% - 72px),rgb(16 29 20/0));pointer-events:none}}
+@media(max-width:700px){.hero-van>.words{position:relative}.hero-van>.words:after{content:"";position:absolute;z-index:-1;inset:0 -50vw -72px;background:linear-gradient(rgb(15 31 43/0) 40%,rgb(15 31 43/.46) 62%,rgb(15 31 43/.46) calc(100% - 72px),rgb(15 31 43/0));pointer-events:none}}
 @media(max-width:374px){.hero-van .cost-line{column-gap:12px}.hero-van .cost-line b{font-size:42px}.hero-van .cost-line span{font-size:15px}}
 @media(max-width:340px){.hero-van .cost-line b{font-size:38px}.hero-van .cost-line span{font-size:14px}}
 @media(min-width:1000px) and (max-width:1100px){.pit .does{font-size:16px}}
-@media(max-width:700px) and (max-height:560px){.hero-van>.words:after{inset:-90px -50vw -72px;background:rgb(16 29 20/.62)}}
+@media(max-width:700px) and (max-height:560px){.hero-van>.words:after{inset:-90px -50vw -72px;background:rgb(15 31 43/.62)}}
 /* the loaded truck: the sign stands on the sky, never on the tanks */
 .voice .factory img{height:min(66vw,440px);object-position:50% 30%}
 .voice .factory figcaption{left:0;top:16px;bottom:auto;box-sizing:border-box;max-width:190px;padding:10px 14px 10px var(--edge);border-radius:0 4px 4px 0;text-wrap:balance}
@@ -760,8 +760,8 @@ main>section#cenas.ground{padding-bottom:64px}
 
 /* ONE LOUD THING. Learned from the supervisor's reference: one strong button, one tidy list under it,
    few text sizes (14, 16, 18, then headlines), a picture that can be tapped, and nothing to read behind the pop-up. */
-.go .button.plain{background:rgb(16 29 20/.62);color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.7)}
-.go .button.plain:hover{background:rgb(16 29 20/.86);box-shadow:inset 0 0 0 2px #fff}
+.go .button.plain{background:rgb(15 31 43/.62);color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.7)}
+.go .button.plain:hover{background:rgb(15 31 43/.86);box-shadow:inset 0 0 0 2px #fff}
 .calm,.sure{padding-left:32px;font-size:16px;font-weight:600;line-height:24px;letter-spacing:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ff8a5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5.5'/%3E%3C/svg%3E") 0 2px/20px 20px no-repeat}
 .pit img[data-offer]{cursor:pointer}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pit img[data-offer]{transition:transform .25s}.pit img[data-offer]:hover{transform:translateY(-6px)}}
@@ -793,6 +793,37 @@ main>section#cenas.ground{padding-bottom:64px}
 @media(min-width:901px){.hero-van h1{font-size:clamp(42px,min(4.6vw,8.6vh),76px)}.hero-van .deal{font-size:22px}}
 @media(max-width:700px) and (max-height:700px){.hero-van .deal{font-size:16px}}
 @media(min-width:560px) and (max-height:560px){.hero-van .deal{font-size:16px;max-width:none}}
-@media(min-width:701px) and (max-width:900px){.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.88) 26%,rgb(16 29 20/.66) 62%,rgb(16 29 20/0) 92%)}}
-@media(min-width:901px){.yard{--fade:linear-gradient(90deg,#101d14,rgb(16 29 20/.9) 14%,rgb(16 29 20/.62) 44%,rgb(16 29 20/.5) 58%,rgb(16 29 20/0) 78%)}}
+@media(min-width:701px) and (max-width:900px){.yard{--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.88) 26%,rgb(15 31 43/.66) 62%,rgb(15 31 43/0) 92%)}}
+@media(min-width:901px){.yard{--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.9) 14%,rgb(15 31 43/.62) 44%,rgb(15 31 43/.5) 58%,rgb(15 31 43/0) 78%)}}
 
+/* the first screen: a question, its answer as the biggest word on the page, and the truck that proves it */
+.hero-van h1,.hero-van h1:lang(lv){text-wrap:nowrap}
+.hero-van h1 span{margin:.06em 0 0 -.03em;font-size:2.2em;font-weight:800;line-height:1;letter-spacing:-.035em}
+.hero-van h1 i{font-style:normal;letter-spacing:.012em}
+.hero-van .deal{max-width:none;font-size:clamp(18px,5.9vw,34px);font-weight:500;line-height:1.25;white-space:nowrap}
+.hero-van .deal[data-later]:not(:has(b)){font-size:18px;line-height:1.5;white-space:normal;max-width:21em}
+.hero-van .deal b{font-weight:800}
+.yard{overflow:hidden}
+.yard img{width:114%;max-width:none;animation:arrive 1.8s cubic-bezier(.16,.8,.24,1) both}
+@keyframes arrive{from{transform:none}to{transform:translateX(-5%)}}
+@media(prefers-reduced-motion:reduce){.yard img{animation:none;transform:translateX(-5%)}}
+@media(max-width:700px){.hero-van,.hero-van:has(>.yard){min-height:min(calc(100svh - 84px),720px)}.hero-van h1{font-size:clamp(26px,8.8vw,58px)}.hero-van>.words:after{display:none}.yard{height:min(63%,96vw);--fade:linear-gradient(#0f1f2b,rgb(15 31 43/.8) 16%,rgb(15 31 43/.3) 32%,rgb(15 31 43/0) 46%)}.yard img{object-position:0 0}}
+@media(min-width:901px){.hero-van h1{font-size:clamp(38px,min(3.7vw,7.4vh),62px)}.hero-van .deal{font-size:clamp(24px,2.35vw,38px)}}
+@media(min-width:560px) and (max-height:560px){.hero-van .deal{font-size:20px}}
+@media(min-width:701px){.yard{width:66vw;--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.92) 12%,rgb(15 31 43/.6) 25%,rgb(15 31 43/.15) 38%,rgb(15 31 43/0) 48%)}.yard img{object-position:22% 40%}}
+@media(min-width:701px) and (max-width:900px) and (min-height:561px){.hero-van,.hero-van:has(>.yard){min-height:620px}.yard{width:100%;height:68%;top:auto;--fade:linear-gradient(#0f1f2b,rgb(15 31 43/.8) 22%,rgb(15 31 43/.2) 46%,rgb(15 31 43/0) 60%)}.yard img{object-position:0 30%}}
+.voice .factory img{object-position:70% 70%}
+/* the kits: not sure which one is the reason to call */
+@media(min-width:901px){.yard{width:58vw;--fade:linear-gradient(90deg,#0f1f2b,rgb(15 31 43/.7) 7%,rgb(15 31 43/.2) 17%,rgb(15 31 43/0) 26%)}.yard img{width:107%;object-position:0 40%}}
+.which{margin:12px 0 0;font-size:17px;line-height:1.45}
+.which a{display:inline-block;padding-block:10px;margin-block:-10px;color:#fff;font-weight:700;text-underline-offset:4px;white-space:nowrap}
+@media(min-width:1000px){.pits>.say{height:0;overflow:visible}.which{margin-top:16px}.which a{display:block;margin:0}}
+.ground .soil{object-position:50% 0}
+/* after the delivery: the yard, where only the lids show */
+main>section.after{position:relative;isolation:isolate;margin:0;padding:40px var(--edge) 0;height:min(118vw,620px);box-sizing:border-box;overflow:hidden;background:#101d14;color:#fff}
+.after img{position:absolute;z-index:-2;inset:auto 0 0;width:100%;height:78%;object-fit:cover;object-position:42% 100%}
+.after:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#101d14 22%,rgb(16 29 20/.72) 36%,rgb(16 29 20/0) 62%)}
+.after h2{color:#fff}
+.after p{margin:12px 0 0;font-size:18px;line-height:1.45}
+@media(min-width:701px){main>section.after{display:flex;align-items:center;height:min(44vw,640px);padding-block:0}.after img{inset:0 0 0 auto;width:78%;height:100%;object-position:50% 88%}.after:before{background:linear-gradient(90deg,#101d14 22%,rgb(16 29 20/.86) 38%,rgb(16 29 20/.3) 58%,rgb(16 29 20/0) 74%)}.after h2{max-width:8em}.after p{margin-top:20px;font-size:21px}}
+main>section.after+section.voice{margin-top:16px}
