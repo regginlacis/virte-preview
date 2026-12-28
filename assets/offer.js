@@ -1,18 +1,6 @@
 (() => {
-  const offer = {"wait":{"kit":2,"prices":4,"latest":15},"ends":"2027-01-31T23:59:59+02:00","now":{"big":"2600 €","title":"Paspēj par 2026. gada cenu","button":"Rezervēt komplektu","about":"Komplekts par 2026. gada cenu, līgums līdz 31.01.2027."},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"]]}],"after":{"title":"Bezmaksas konsultācija: kura iekārta der tavai mājai","button":"Saņemt konsultāciju","about":"Uznirstošais logs: bezmaksas konsultācija"}};
+  const offer = {"wait":{"kit":2,"prices":4,"latest":15},"now":{"big":"2600 €","title":"Kanalizācijas komplekts mājai","button":"Rezervēt komplektu","about":"Kanalizācijas komplekts mājai"},"kits":[{"model":"BioVRT-3N","wide":"1,27 m","name":"Mazais komplekts","price":"2600 €","facts":[["Attīra dienā","600 l"]]},{"model":"BioVRT-5N","wide":"1,5 m","name":"Lielais komplekts","price":"3090 €","facts":[["Attīra dienā","1000 l"]]}]};
   const box = document.querySelector(".offer"), q = (s) => box.querySelector(s);
-  const left = Math.ceil((new Date(offer.ends) - Date.now()) / 864e5);
-  if (left <= 0) {
-    q(".offer-big").hidden = true;
-    q("h2").textContent = offer.after.title;
-    q("[type=submit]").textContent = offer.after.button;
-    q("[name=piedavajums]").value = offer.after.about;
-    document.querySelectorAll("[data-later]").forEach((p) => { p.textContent = p.dataset.later; p.removeAttribute("aria-label"); });
-    document.querySelectorAll("[data-until]").forEach((p) => p.remove());
-  } else {
-    q(".offer-days").textContent = left === 1 ? "Šodien pēdējā diena" : "Vēl " + left + (left % 10 === 1 && left % 100 !== 11 ? " diena" : " dienas");
-    q(".offer-days").hidden = false;
-  }
   // The kit photo names a part when the mouse is over it. On a phone a tap does the same.
   const kit = document.querySelector("section.kit"), name = (n) => kit.querySelectorAll("[data-part]").forEach((p) => p.classList.toggle("is-on", p.dataset.part === n));
   const part = (e) => e.target.closest("[data-part]")?.dataset.part;
@@ -24,8 +12,8 @@
   const seen = { get: () => { try { return Number(localStorage.getItem("offer")); } catch { return 0; } }, set: () => { try { localStorage.setItem("offer", Date.now()); } catch {} } };
   // A price card names its kit in the pop-up, so there is nothing to choose there.
   const kits = offer.kits, title = q("h2"), big = q(".offer-big"), start = { title: title.innerHTML, big: big.innerHTML };
-  const pick = (n) => { const k = kits[n]; q("[name=komplekts]").value = k ? k.name + ", " + k.model + (left > 0 ? ", " + k.price : "") : "Nav izvēlēts";
-    if (left <= 0) return; big.innerHTML = k ? k.price.replace(" ", "&nbsp;") : start.big; title.innerHTML = k ? k.name + " par 2026.&nbsp;gada cenu" : start.title; };
+  const pick = (n) => { const k = kits[n]; q("[name=komplekts]").value = k ? k.name + ", " + k.model + ", " + k.price : "Nav izvēlēts";
+    big.innerHTML = k ? k.price.replace(" ", "&nbsp;") : start.big; title.innerHTML = k ? k.name : start.title; };
   let sent = false, opened = false;
   document.querySelectorAll("[data-offer]").forEach((b) => b.addEventListener("click", () => {
     pick(b.dataset.offer);
@@ -66,7 +54,6 @@
   const tab = document.querySelector(".offer-tab"), bar = document.querySelector(".phone-bar"), foot = document.querySelector(".site-footer"), sign = document.querySelector(".factory figcaption");
   const prices = document.querySelector(".pit .button") || document.querySelector(".pits");
   let left_number = false, waiting = false;
-  if (left <= 0) tab.textContent = "Bezmaksas konsultācija";
   const settle = () => { waiting = false; const away = prices.getBoundingClientRect().bottom > 0;
     bar.classList.toggle("is-away", away);
     tab.style.marginBottom = Math.max(0, innerHeight - foot.getBoundingClientRect().top) / (parseFloat(getComputedStyle(tab).zoom) || 1) + "px";
